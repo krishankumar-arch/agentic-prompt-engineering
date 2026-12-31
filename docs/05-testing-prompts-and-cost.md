@@ -46,3 +46,5 @@ RAG retrieves relevant pieces of a large document collection. In **agentic RAG**
 agent also decides what to search for and whether to search again. It helps with large
 collections, but each extra search costs tokens. For one small repository, normal file
 search is usually enough.
+
+Next: [Enforce the rules](06-enforce-the-rules.md)

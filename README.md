@@ -16,6 +16,7 @@ one prompt's output becomes the next prompt's input.
 | [3. Why agentic prompt engineering?](docs/03-why-agentic-prompt-engineering.md) | Benefits, costs and when not to use it |
 | [4. Bot, chatbot, agent, ecosystem](docs/04-bot-chatbot-agent-ecosystem.md) | The terms, and how they fit together |
 | [5. Test your prompts and control cost](docs/05-testing-prompts-and-cost.md) | How to know if a prompt really works |
+| [6. Enforce the rules](docs/06-enforce-the-rules.md) | Turning "never" rules into real limits |
 
 ## The prompts
 
