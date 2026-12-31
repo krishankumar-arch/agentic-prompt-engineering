@@ -1,7 +1,7 @@
 # Agentic Prompt Engineering
 
-Ten prompts that take you from a single question to a small team of AI agents.
-All of them build parts of the same example, a birthday app, so you can see how
+A growing collection of prompts that take you from a single question to a small team of
+AI agents. The current set builds parts of the same example, a birthday app, so you can see how
 one prompt's output becomes the next prompt's input.
 
 > **Status:** these prompts are drafts until a run is recorded in
@@ -17,7 +17,7 @@ one prompt's output becomes the next prompt's input.
 | [4. Bot, chatbot, agent, ecosystem](docs/04-bot-chatbot-agent-ecosystem.md) | The terms, and how they fit together |
 | [5. Test your prompts and control cost](docs/05-testing-prompts-and-cost.md) | How to know if a prompt really works |
 
-## The 10 prompts
+## The prompts
 
 | # | Prompt | Skill it teaches | Level |
 |---|---|---|---|
@@ -43,7 +43,8 @@ flowchart LR
 ```
 
 **Suggested build order:** 01 → 02 → 05 → 04 → 03 → 06. Use 07, 08 and 09 on any
-service you have built. Finish with 10, which connects them.
+service you have built. Finish with the
+intent router (10), which connects them.
 
 ## Download and build
 
