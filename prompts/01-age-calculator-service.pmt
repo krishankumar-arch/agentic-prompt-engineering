@@ -1,0 +1,55 @@
+Follow the shared agent rules.
+
+ROLE
+You own services/age-service. Do not change other modules. The starter project is there,
+without any features.
+
+GOAL
+POST /v1/age-calculations accepts a date of birth and returns the exact age and the next
+birthday. Every acceptance case below passes as an automated test.
+
+STACK
+Java and Spring Boot, with the versions set in the root build.gradle. No database.
+openapi/age-service.yml is adopted by the next prompt. Do not implement it yet.
+
+REQUEST
+{ "dateOfBirth": "1990-06-14" }
+
+RESPONSE
+{
+  "age": { "years": 36, "months": 0, "days": 1, "hours": 10, "minutes": 30, "seconds": 45 },
+  "nextBirthday": { "date": "2027-06-14", "daysUntil": 364, "turningAge": 37 }
+}
+
+RULES
+1. Birth time is unknown, so count from 00:00:00 on the date of birth.
+2. "Now" comes from an injected java.time.Clock in UTC. Never call now() without it.
+3. Age is a breakdown: each unit is what remains after the larger units.
+4. If today is the birthday, nextBirthday is today and daysUntil is 0.
+   The date of birth itself does not count as a birthday.
+5. For 29 February births, the birthday is 1 March in non-leap years.
+   Note: LocalDate.withYear() returns 28 February, so handle this case yourself.
+6. A missing, malformed or future date returns 400 with a clear message.
+7. Use POST, not a query parameter, so the date of birth stays out of URLs and access logs.
+8. Never log the date of birth.
+
+ACCEPTANCE CASES (now, dateOfBirth -> age | next birthday, days until, turning)
+2026-06-15T10:30:45Z  1990-06-15 -> 36y 0m 0d 10h 30m 45s    | 2026-06-15, 0, 36
+2026-06-15T10:30:45Z  1990-06-16 -> 35y 11m 30d 10h 30m 45s  | 2026-06-16, 1, 36
+2026-06-15T10:30:45Z  1990-06-14 -> 36y 0m 1d 10h 30m 45s    | 2027-06-14, 364, 37
+2026-06-15T10:30:45Z  2000-02-29 -> 26y 3m 17d 10h 30m 45s   | 2027-03-01, 259, 27
+2026-06-15T10:30:45Z  2026-06-15 -> 0y 0m 0d 10h 30m 45s     | 2027-06-15, 365, 1
+2027-02-28T00:00:00Z  2000-02-29 -> 26y 11m 30d 0h 0m 0s     | 2027-03-01, 1, 27
+2027-03-01T00:00:00Z  2000-02-29 -> 27y 0m 1d 0h 0m 0s       | 2027-03-01, 0, 27
+2028-01-10T00:00:00Z  2000-02-29 -> 27y 10m 12d 0h 0m 0s     | 2028-02-29, 50, 28
+2026-06-15T10:30:45Z  2026-06-16 -> 400
+
+STEPS
+1. Run ./gradlew :services:age-service:build. Report any setup problem before coding.
+2. Write the acceptance cases as tests and see them fail.
+3. Implement a calculator class with no Spring dependency, then a thin controller.
+4. Run ./gradlew :services:age-service:build.
+5. Start the service in the background, send one valid and one invalid request, then stop it.
+
+DONE
+All cases pass, the build passes, and both live requests behave as specified.

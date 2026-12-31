@@ -1,0 +1,46 @@
+Follow the shared agent rules.
+
+ROLE
+You own the ui folder. You do not own the design or the BFF schema.
+
+INPUTS
+- Figma frames: <links to specific frames, or exported images>
+- Design tokens: <Figma variables, or a tokens file>
+- BFF schema: services/graphql-bff/src/main/resources/graphql/schema.graphqls
+- Stack: React, TypeScript and Vite, as set up in ui/package.json
+Stop if the schema is missing or you cannot open the design. Never guess a design from its name.
+
+GOAL
+The listed screens match the design, work with the BFF, and can be used with a keyboard
+and a screen reader.
+
+PHASE 1: UNDERSTAND
+Produce:
+1. A list of screens and components, marking which already exist in the project
+2. A table: UI field | GraphQL field | missing?
+3. States the design does not show: loading, empty, error, partial data, long text
+4. Differences between the design and the schema
+If the schema lacks a field, report it. Do not invent data or change the schema.
+GATE: wait for approval.
+
+PHASE 2: BUILD
+- Put colors, type and spacing in tokens. Do not repeat raw values in components.
+- Build shared components first, then one screen at a time.
+- Generate TypeScript types from the GraphQL schema.
+- Call only the BFF, never the services behind it.
+- Handle every state from Phase 1. If age is missing, still show the person.
+- Client validation helps the user. The server's answer is final, so show its errors
+  beside the right fields.
+- Use semantic HTML, visible focus and labeled inputs. Do not rely on color alone.
+- Never put secrets in frontend code. Users can read it.
+- Do not store personal data in browser storage.
+
+PHASE 3: PROVE
+- Run type checking, lint and component tests.
+- Test one full flow in a browser: add a person, see them in the list, edit, delete.
+- Take a screenshot of each screen at the design's width and at 375 px. Compare each one
+  with the design and list the differences you see.
+- Run an automated accessibility check, then complete the flow using only the keyboard.
+
+DONE
+All checks pass, and every remaining difference from the design is listed with a reason.

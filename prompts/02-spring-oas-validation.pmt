@@ -1,0 +1,49 @@
+Follow the shared agent rules.
+
+ROLE
+You own services/age-service and its contract, openapi/age-service.yml.
+
+GOAL
+The service is driven by openapi/age-service.yml, validates all input, and returns
+consistent errors. The calculation results do not change.
+
+PHASE 1: CONTRACT
+Review the proposed openapi/age-service.yml. Compare it with the current behavior and the
+validation rules below. It must have:
+- POST /v1/age-calculations, with schemas matching the current behavior
+- A new optional request field, timeZone (IANA name such as "America/Chicago"), default UTC.
+  "Now" and the start of the birth date both use this zone.
+- Descriptions, examples, and responses 200, 400 and 500
+- Errors as application/problem+json, with an "errors" array of { field, code, message }
+Lint it: npx @redocly/cli lint openapi/age-service.yml
+GATE: show the problems, the changes you propose and your open questions. Wait for approval.
+
+PHASE 2: IMPLEMENT
+- Generate models and the API interface from the contract during the Gradle build.
+- Never edit generated code.
+- Keep existing tests passing.
+
+VALIDATION RULES
+| Field       | Rule                                      | code           |
+| dateOfBirth | required                                  | REQUIRED       |
+| dateOfBirth | real calendar date, yyyy-MM-dd            | INVALID_FORMAT |
+| dateOfBirth | not after today in the chosen zone        | FUTURE_DATE    |
+| dateOfBirth | not before 1900-01-01                     | TOO_OLD        |
+| timeZone    | valid IANA zone, if present               | INVALID_ZONE   |
+| any other   | unknown fields are rejected               | UNKNOWN_FIELD  |
+
+- Return all field errors that can be found together, not only the first.
+- Malformed JSON returns one 400 error, because its fields cannot be read.
+- If timeZone is invalid, skip the FUTURE_DATE check, since "today" is unknown.
+- Messages must not repeat the submitted value.
+
+PHASE 3: PROVE
+- One test per row above, plus one request with two errors that expects both.
+- 1990-02-30 is rejected. It must not become 28 February or 2 March.
+- One case where today's date differs between UTC and the chosen zone.
+- One test across a daylight saving change. State the behavior you chose.
+- Check real responses against the contract in tests.
+
+DONE
+The contract is approved and lints cleanly, every rule has a passing test, and
+./gradlew :services:age-service:build passes.

@@ -1,0 +1,34 @@
+# Generated code (created from openapi/*.yml or the GraphQL schema)
+**/src/generated/
+**/generated-sources/
+**/__generated__/
+.openapi-generator/
+
+# Build output
+.gradle/
+build/
+target/
+out/
+bin/
+dist/
+node_modules/
+coverage/
+*.class
+*.tsbuildinfo
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+application-local.yml
+
+# IDE, system and logs
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log

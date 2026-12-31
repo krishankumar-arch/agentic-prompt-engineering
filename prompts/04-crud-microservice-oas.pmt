@@ -1,0 +1,53 @@
+Follow the shared agent rules.
+
+ROLE
+You own services/people-service and its contract, openapi/people-service.yml. You do not
+own the database design. Use the migrations in
+services/people-service/src/main/resources/db/migration. If there are none, ask whether
+to run the database design prompt first.
+
+GOAL
+A Spring Boot REST service that creates, reads, updates and deletes people, follows an
+approved contract, and enforces every rule below.
+
+BUSINESS RULES
+P1  A person has firstName, lastName, dateOfBirth and an optional email.
+P2  Names are trimmed, 1 to 100 characters, and may contain any language's letters.
+P3  dateOfBirth is a real date from 1900-01-01 through today (UTC).
+P4  email is a valid address of at most 254 characters, compared without letter case.
+P5  Two active people cannot share an email. This holds for simultaneous requests too.
+P6  The server creates id (UUID), createdAt, updatedAt and version. Clients cannot set them.
+P7  An update must include the version that was read. An old version changes nothing.
+P8  Delete is a soft delete. Deleted people are not returned and their email can be reused.
+P9  Lists are paged: default 20, maximum 100, in a stable order.
+
+STATUS CODES
+201 created, with Location | 200 read or updated | 204 deleted
+400 invalid input | 404 not found or deleted | 409 duplicate email or old version
+500 unexpected, with no internal details
+
+PHASE 1: CONTRACT
+Review the proposed openapi/people-service.yml: POST, GET by id, GET list, PUT and DELETE
+on /v1/people. Lint it: npx @redocly/cli lint openapi/people-service.yml. Errors use application/problem+json with an "errors" array of
+{ field, code, message }. Map each rule P1 to P9 to a place in the contract, or explain
+why a contract cannot express it.
+GATE: show the map, the changes you propose and your questions. Wait for approval.
+
+PHASE 2: BUILD ONE OPERATION AT A TIME
+Order: create, get, list, update, delete. For each one:
+write tests, implement, run those tests, then continue.
+- Controller: HTTP only. Service: rules and transactions. Repository: data access only.
+- Enforce P5 with a database constraint. A check in code alone allows two simultaneous
+  requests to pass. Turn that constraint error into 409, and other data errors into 500.
+- Never return database entities from the API.
+
+PHASE 3: PROVE
+- Test against the real database engine in a container, not an in-memory substitute.
+- Send two simultaneous creates with the same email: one gets 201, the other 409.
+- Send two updates with the same version: one gets 200, the other 409.
+- Check that names, emails and dates of birth do not appear in logs.
+- Fill in this table: rule | code location | test name | result
+
+DONE
+Every rule has code and a passing test, responses match the contract, and
+./gradlew :services:people-service:build passes.

@@ -1,0 +1,5 @@
+rootProject.name = 'agentic-prompt-engineering'
+
+include 'services:age-service'
+include 'services:people-service'
+include 'services:graphql-bff'

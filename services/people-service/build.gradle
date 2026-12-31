@@ -1,0 +1,2 @@
+// Shared settings are in the root build.gradle. Add dependencies only this service needs here.
+// Database dependencies are left out so the starter runs without a database. Prompt 04 adds them.

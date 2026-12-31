@@ -1,0 +1,98 @@
+# Agentic Prompt Engineering
+
+Ten prompts that take you from a single question to a small team of AI agents.
+All of them build parts of the same example, a birthday app, so you can see how
+one prompt's output becomes the next prompt's input.
+
+> **Status:** these prompts are drafts until a run is recorded in
+> [results/RESULTS.md](results/RESULTS.md). Review all generated code before you use it.
+
+## Start here
+
+| Read | You will learn |
+|---|---|
+| [1. What is prompt engineering?](docs/01-what-is-prompt-engineering.md) | The parts of a good prompt |
+| [2. Regular vs agentic prompts](docs/02-regular-vs-agentic-prompts.md) | What changes when a model can act |
+| [3. Why agentic prompt engineering?](docs/03-why-agentic-prompt-engineering.md) | Benefits, costs and when not to use it |
+| [4. Bot, chatbot, agent, ecosystem](docs/04-bot-chatbot-agent-ecosystem.md) | The terms, and how they fit together |
+| [5. Test your prompts and control cost](docs/05-testing-prompts-and-cost.md) | How to know if a prompt really works |
+
+## The 10 prompts
+
+| # | Prompt | Skill it teaches | Level |
+|---|---|---|---|
+| 01 | [Age calculator service](prompts/01-age-calculator-service.md) | Regular vs agentic, side by side | Beginner |
+| 02 | [Spring service with OAS and validation](prompts/02-spring-oas-validation.md) | Contract first, approval gate | Beginner |
+| 03 | [GraphQL backend for frontend](prompts/03-graphql-bff.md) | Constraints between systems | Intermediate |
+| 04 | [CRUD microservice from OAS](prompts/04-crud-microservice-oas.md) | Business rules, multi-phase work | Intermediate |
+| 05 | [Database design](prompts/05-database-design.md) | Asking before deciding | Intermediate |
+| 06 | [UI from Figma with a BFF](prompts/06-ui-from-figma.md) | Visual input, tool use | Intermediate |
+| 07 | [Test writer agent](prompts/07-test-writer-agent.md) | Independent evidence | Advanced |
+| 08 | [Code reviewer agent](prompts/08-code-reviewer-agent.md) | Read-only roles | Advanced |
+| 09 | [Bug fixer agent](prompts/09-bug-fixer-agent.md) | Diagnose, prove, fix | Advanced |
+| 10 | [Intent router](prompts/10-intent-router.md) | Choosing the right agent | Advanced |
+
+## How the example fits together
+
+```mermaid
+flowchart LR
+    UI["UI from Figma<br/>prompt 06"] --> BFF["GraphQL BFF<br/>prompt 03"]
+    BFF --> AGE["Age service<br/>prompts 01 and 02"]
+    BFF --> PEOPLE["People CRUD service<br/>prompt 04"]
+    PEOPLE --> DB[("Database<br/>prompt 05")]
+```
+
+**Suggested build order:** 01 → 02 → 05 → 04 → 03 → 06. Use 07, 08 and 09 on any
+service you have built. Finish with 10, which connects them.
+
+## Download and build
+
+You need a JDK (21 to 27) and Node.js 22.12 or later.
+
+```bash
+git clone <this-repository-url>
+cd agentic-prompt-engineering
+./gradlew build                        # three Spring Boot services
+cd ui && npm ci && npm run build       # frontend
+```
+
+On Windows, use `gradlew.bat build`.
+
+This is a **starter structure only**. The services start, but they have no features. You
+add those by running the prompts.
+
+| Folder | Contents |
+|---|---|
+| `prompts/` | A `.pmt` file to give the agent, and a `.md` guide that explains it |
+| `shared/` | Rules that every prompt relies on |
+| `openapi/` | Proposed API contracts, as `.yml` |
+| `services/age-service` | For prompts 01 and 02, port 8081 |
+| `services/people-service` | For prompts 04 and 05, port 8082 |
+| `services/graphql-bff` | For prompt 03, port 8080 |
+| `ui/` | For prompt 06, React and TypeScript, port 5173 |
+| `docs/` | The learning guides |
+| `results/` | Your record of prompt runs |
+
+## How to use a prompt
+
+1. Create a local branch, such as `run/01-age-service`. Keep it on your machine: this
+   repository publishes the prompts and starter projects, not the code agents write.
+2. Choose a coding agent that can read files, edit files and run commands.
+3. Give it [shared/agent-rules.pmt](shared/agent-rules.pmt) as its standing instructions.
+4. Give it one `.pmt` file from `prompts/` and fill in every `<placeholder>`.
+5. Limit the agent's permissions **in the tool**. Prompt text cannot enforce them.
+6. Record what happened in [results/RESULTS.md](results/RESULTS.md).
+
+## Will this build AI and agentic skills?
+
+Yes, if you run the prompts, measure them and improve them. Reading or collecting
+prompts teaches much less. The useful evidence of skill is your results log: what
+failed, what you changed, and whether the change helped.
+
+These prompts cover design, instructions, tools, verification and review. They do not
+teach how to write an agent program with an SDK. That is a good next project.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Never add employer code, internal URLs,
+credentials, or real personal data.

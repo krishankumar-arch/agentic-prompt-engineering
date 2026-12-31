@@ -1,0 +1,4 @@
+// Shared settings are in the root build.gradle. Add dependencies only this service needs here.
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-graphql'
+}

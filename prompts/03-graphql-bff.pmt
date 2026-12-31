@@ -1,0 +1,49 @@
+Follow the shared agent rules.
+
+ROLE
+You own services/graphql-bff, built with Spring for GraphQL. You do not own the downstream
+services or their contracts.
+
+INPUTS
+- openapi/people-service.yml
+- openapi/age-service.yml
+- Screens to support: people list, person details, add and edit person
+Stop if a contract is missing.
+
+GOAL
+One GraphQL endpoint serves those screens using only the downstream REST APIs.
+
+PHASE 1: SCHEMA
+Write services/graphql-bff/src/main/resources/graphql/schema.graphqls:
+- Queries: person(id), people(first, after)
+- Mutations: createPerson, updatePerson, deletePerson, using input types
+- Person.age is nullable, because the age service can fail separately
+- Map list paging to what the people service supports. If they do not match, ask.
+- Return expected validation problems as typed data in mutation results.
+  Use GraphQL errors for unexpected failures.
+Show a table: screen, query, downstream calls.
+GATE: wait for approval.
+
+PHASE 2: IMPLEMENT
+- Create typed clients from the OpenAPI contracts.
+- Call the age service only when the query asks for age.
+- The age service has no batch endpoint. Run list lookups in parallel, at most 5 at once,
+  and reuse the result for identical dates in one request. Report this as a scaling limit.
+- Set timeouts on every call. Retry only safe reads, at most once.
+- Limit query depth and page size (maximum 50).
+- Forward the caller's identity to downstream services. If no authentication design was
+  given, list it as an open risk. Do not invent one.
+- Do not return downstream error text to the client.
+- No database and no copied business rules.
+
+PHASE 3: PROVE
+Use stub servers, not mocked client classes. Test:
+- Each query and mutation
+- Age service timeout: the person is returned, age is null, one error is present
+- People service returns 404
+- A query without age makes no call to the age service
+- A list never exceeds 5 age calls at once
+- A query that is too deep is rejected
+
+DONE
+The schema is approved, and ./gradlew :services:graphql-bff:build passes.

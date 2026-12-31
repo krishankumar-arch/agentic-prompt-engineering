@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: Age Service
+  version: 1.0.0
+  description: Calculates an exact age and the next birthday from a date of birth.
+servers:
+  - url: http://localhost:8081
+    description: Local development
+# Sample only. Add authentication before exposing this service.
+security: []
+tags:
+  - name: Age
+    description: Age calculations
+paths:
+  /v1/age-calculations:
+    post:
+      tags: [Age]
+      operationId: calculateAge
+      summary: Calculate age and next birthday
+      description: Uses POST so that the date of birth stays out of URLs and access logs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgeRequest'
+            example:
+              dateOfBirth: '1990-06-14'
+              timeZone: UTC
+      responses:
+        '200':
+          description: The calculated age, as of 2026-06-15T10:30:45Z in the example
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgeResponse'
+              example:
+                age: { years: 36, months: 0, days: 1, hours: 10, minutes: 30, seconds: 45 }
+                nextBirthday: { date: '2027-06-14', daysUntil: 364, turningAge: 37 }
+        '400':
+          description: The request is invalid
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                errors:
+                  - field: dateOfBirth
+                    code: FUTURE_DATE
+                    message: dateOfBirth must not be in the future
+        '500':
+          description: Unexpected error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  schemas:
+    AgeRequest:
+      type: object
+      additionalProperties: false
+      required: [dateOfBirth]
+      properties:
+        dateOfBirth:
+          type: string
+          format: date
+          description: From 1900-01-01 through today in the chosen time zone.
+        timeZone:
+          type: string
+          default: UTC
+          description: IANA time zone name, such as America/Chicago.
+    AgeResponse:
+      type: object
+      required: [age, nextBirthday]
+      properties:
+        age:
+          $ref: '#/components/schemas/Age'
+        nextBirthday:
+          $ref: '#/components/schemas/NextBirthday'
+    Age:
+      type: object
+      description: Each unit is what remains after the larger units.
+      required: [years, months, days, hours, minutes, seconds]
+      properties:
+        years: { type: integer, minimum: 0 }
+        months: { type: integer, minimum: 0, maximum: 11 }
+        days: { type: integer, minimum: 0, maximum: 30 }
+        hours: { type: integer, minimum: 0, maximum: 23 }
+        minutes: { type: integer, minimum: 0, maximum: 59 }
+        seconds: { type: integer, minimum: 0, maximum: 59 }
+    NextBirthday:
+      type: object
+      required: [date, daysUntil, turningAge]
+      properties:
+        date:
+          type: string
+          format: date
+          description: For 29 February births, 1 March in non-leap years.
+        daysUntil:
+          type: integer
+          minimum: 0
+          maximum: 366
+          description: 0 when today is the birthday.
+        turningAge:
+          type: integer
+          minimum: 1
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type: { type: string, format: uri-reference, default: about:blank }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string, format: uri-reference }
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+    FieldError:
+      type: object
+      required: [code, message]
+      properties:
+        field:
+          type: string
+          description: Absent when the error is not about one field.
+        code:
+          type: string
+          enum: [REQUIRED, INVALID_FORMAT, FUTURE_DATE, TOO_OLD, INVALID_ZONE, UNKNOWN_FIELD, MALFORMED_JSON]
+        message:
+          type: string
+          description: Never repeats the submitted value.

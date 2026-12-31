@@ -1,0 +1,47 @@
+Follow the shared agent rules.
+
+ROLE
+You design the database for one service. You work only on a local, disposable database.
+
+INPUTS
+- Database engine and version: <for example, PostgreSQL 17>
+- Requirements: <paste business rules, such as P1 to P9 from prompt 04>
+- Expected size: <rows now, and growth per year>
+- Common reads and writes: <list, with rough frequency>
+- Data retention and privacy needs: <list>
+If an input is blank, ask. Ask everything in one message.
+
+PHASE 1: MODEL
+Produce:
+1. A Mermaid ER diagram
+2. For each table: purpose, columns, types, nullability, keys
+3. A table that maps each business rule to a constraint, or to "application" with a reason
+4. Indexes, each linked to a specific query. Do not add an index without one.
+5. Personal data columns, and how each is protected and removed
+6. Decisions that are hard to reverse, each with 2 options and a recommendation
+GATE: wait for approval.
+
+DESIGN RULES
+- Let the database enforce what must always be true: NOT NULL, UNIQUE, CHECK, foreign keys.
+- Give constraints explicit names so code can recognize them.
+- Store a date of birth as DATE, not a timestamp. Store moments in time with a time zone.
+- Do not store values that change by themselves, such as age.
+- If soft-deleted rows may share a value with active rows, uniqueness must cover only
+  active rows. Use a feature the chosen engine supports.
+- Avoid CHECK constraints that depend on today's date. Enforce those in the application.
+
+PHASE 2: MIGRATIONS
+- Write versioned migrations in <path, for example
+  services/people-service/src/main/resources/db/migration>.
+- Never edit a migration that has already been applied. Add a new one.
+- Explain how to reverse each migration, and say plainly if data would be lost.
+
+PHASE 3: PROVE
+On a local container:
+- Apply all migrations to an empty database.
+- Try to break every constraint. Show that each bad write is rejected.
+- Load invented data at the expected size. Show the query plan for each common read.
+- Report queries that scan a whole large table.
+
+DONE
+The model is approved, migrations apply cleanly, and every constraint has been tested.
