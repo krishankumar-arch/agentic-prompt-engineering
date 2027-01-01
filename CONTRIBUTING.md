@@ -6,7 +6,7 @@ Improvements to prompts and guides are welcome.
 
 1. Change one thing at a time.
 2. Run the old and new versions on the same cases, as described in
-   [Test your prompts](docs/05-testing-prompts-and-cost.md).
+   [Test your prompts](docs/06-testing-prompts-and-cost.md).
 3. Add the results, including failures, to [results/RESULTS.md](results/RESULTS.md).
 4. Update the matching `.md` guide if the behavior changes.
 

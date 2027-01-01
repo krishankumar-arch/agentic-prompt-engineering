@@ -1,4 +1,4 @@
-# 3. Why agentic prompt engineering?
+# 4. Why agentic prompt engineering?
 
 When a model can act, unclear instructions become unclear **actions**. The agent uses its
 instructions at every step, so one vague rule can cause many mistakes.
@@ -42,4 +42,4 @@ different permissions, or work that can truly run in parallel.
 "Never delete production data" is a request. Removing the delete permission is a control.
 Use both, and rely on the control.
 
-Next: [Bot, chatbot, agent, ecosystem](04-bot-chatbot-agent-ecosystem.md)
+Next: [Bot, chatbot, agent, ecosystem](05-bot-chatbot-agent-ecosystem.md)

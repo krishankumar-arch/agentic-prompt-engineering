@@ -1,4 +1,4 @@
-# 4. Bot, chatbot, agent and agentic ecosystem
+# 5. Bot, chatbot, agent and agentic ecosystem
 
 People use these words loosely, and products often mix them. These definitions are
 practical, not official.
@@ -65,4 +65,4 @@ tools and data. It can supply the tool and knowledge parts, but it is not an age
 surrounding parts matter when several people depend on the result, when work touches
 real systems, or when you must explain what happened.
 
-Next: [Test your prompts and control cost](05-testing-prompts-and-cost.md)
+Next: [Test your prompts and control cost](06-testing-prompts-and-cost.md)

@@ -1,4 +1,4 @@
-# 2. Regular prompts vs agentic prompts
+# 3. Regular prompts vs agentic prompts
 
 A regular prompt asks for an **answer**. An agentic prompt assigns a **goal** to a model
 that can use tools, see the results and decide what to do next.
@@ -49,4 +49,4 @@ flowchart TB
 See both versions of a full prompt in
 [prompt 01](../prompts/01-age-calculator-service.md).
 
-Next: [Why agentic prompt engineering?](03-why-agentic-prompt-engineering.md)
+Next: [Why agentic prompt engineering?](04-why-agentic-prompt-engineering.md)

@@ -1,4 +1,4 @@
-# 1. What is prompt engineering?
+# 2. What is prompt engineering?
 
 Prompt engineering is designing what a model reads so that it does a task reliably.
 It is closer to writing a clear specification than to finding magic words.
@@ -51,4 +51,4 @@ Words such as "professional" and "production-ready" settle nothing.
 | Chaining: split into stages | Each stage can be checked separately |
 | Structured output: a fixed schema | Another program reads the answer |
 
-Next: [Regular vs agentic prompts](02-regular-vs-agentic-prompts.md)
+Next: [Regular vs agentic prompts](03-regular-vs-agentic-prompts.md)

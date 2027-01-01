@@ -1,4 +1,4 @@
-# 5. Test your prompts and control cost
+# 6. Test your prompts and control cost
 
 One good run shows that a prompt **can** work. Repeated runs show whether it works
 **reliably**.
@@ -47,4 +47,4 @@ agent also decides what to search for and whether to search again. It helps with
 collections, but each extra search costs tokens. For one small repository, normal file
 search is usually enough.
 
-Next: [Enforce the rules](06-enforce-the-rules.md)
+Next: [Enforce the rules](07-enforce-the-rules.md)

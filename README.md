@@ -11,12 +11,13 @@ one prompt's output becomes the next prompt's input.
 
 | Read | You will learn |
 |---|---|
-| [1. What is prompt engineering?](docs/01-what-is-prompt-engineering.md) | The parts of a good prompt |
-| [2. Regular vs agentic prompts](docs/02-regular-vs-agentic-prompts.md) | What changes when a model can act |
-| [3. Why agentic prompt engineering?](docs/03-why-agentic-prompt-engineering.md) | Benefits, costs and when not to use it |
-| [4. Bot, chatbot, agent, ecosystem](docs/04-bot-chatbot-agent-ecosystem.md) | The terms, and how they fit together |
-| [5. Test your prompts and control cost](docs/05-testing-prompts-and-cost.md) | How to know if a prompt really works |
-| [6. Enforce the rules](docs/06-enforce-the-rules.md) | Turning "never" rules into real limits |
+| [1. What is an AI agent?](docs/01-what-is-an-ai-agent.md) | How agents differ from chatbots, automation, ERP and Copilot, with a travel example |
+| [2. What is prompt engineering?](docs/02-what-is-prompt-engineering.md) | The parts of a good prompt |
+| [3. Regular vs agentic prompts](docs/03-regular-vs-agentic-prompts.md) | What changes when a model can act |
+| [4. Why agentic prompt engineering?](docs/04-why-agentic-prompt-engineering.md) | Benefits, costs and when not to use it |
+| [5. Bot, chatbot, agent, ecosystem](docs/05-bot-chatbot-agent-ecosystem.md) | The terms, and how they fit together |
+| [6. Test your prompts and control cost](docs/06-testing-prompts-and-cost.md) | How to know if a prompt really works |
+| [7. Enforce the rules](docs/07-enforce-the-rules.md) | Turning "never" rules into real limits |
 
 ## The prompts
 

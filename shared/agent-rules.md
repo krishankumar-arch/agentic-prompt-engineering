@@ -6,5 +6,5 @@ avoids repeating them, which saves tokens and prevents slightly different versio
 
 **Prompt file:** [agent-rules.pmt](agent-rules.pmt)
 
-These are instructions, not controls. See [Enforce the rules](../docs/06-enforce-the-rules.md)
+These are instructions, not controls. See [Enforce the rules](../docs/07-enforce-the-rules.md)
 for the permission that makes each "Never" rule real.
