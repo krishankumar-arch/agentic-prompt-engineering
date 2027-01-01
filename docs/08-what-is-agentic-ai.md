@@ -139,6 +139,9 @@ The new total is lower than the approved amount, so no second approval is needed
 
 The expense agent is not shown. It records the costs in the ERP after the trip is booked.
 
+**Try it yourself:** the [business trip agent](../examples/business-trip-agent/README.md) is
+working code for this example.
+
 ## When should you use it?
 
 Start with one agent. Add another only for a clear reason, such as different permissions,

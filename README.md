@@ -82,8 +82,15 @@ add those by running the prompts.
 | `services/people-service` | For prompts 04 and 05, port 8082 |
 | `services/graphql-bff` | For prompt 03, port 8080 |
 | `ui/` | For prompt 06, React and TypeScript, port 5173 |
+| `examples/business-trip-agent` | A working agentic AI system in Python and PostgreSQL |
 | `docs/` | The learning guides |
 | `results/` | Your record of prompt runs |
+
+## Run a working example
+
+[Business trip agent](examples/business-trip-agent/README.md) is a small agentic AI system
+that you can run on your computer. It works with a local Ollama model or Claude on Amazon
+Bedrock, and has a demo mode that needs no AI.
 
 ## How to use a prompt
 

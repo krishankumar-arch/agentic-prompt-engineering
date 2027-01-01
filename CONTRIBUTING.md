@@ -15,7 +15,7 @@ Improvements to prompts and guides are welcome.
 | Publish | Keep local |
 |---|---|
 | Prompts, guides, contracts | Code an agent wrote while running a prompt |
-| The empty starter projects | Code generated from OpenAPI or GraphQL files |
+| The empty starter projects, and reviewed code in `examples/` | Code generated from OpenAPI or GraphQL files |
 | Results tables | Build output, logs, secrets |
 
 Run prompts on a local branch named `run/<prompt>-<date>` and do not push it.
