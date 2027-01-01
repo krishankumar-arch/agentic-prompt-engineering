@@ -18,6 +18,7 @@ one prompt's output becomes the next prompt's input.
 | [5. Bot, chatbot, agent, ecosystem](docs/05-bot-chatbot-agent-ecosystem.md) | The terms, and how they fit together |
 | [6. Test your prompts and control cost](docs/06-testing-prompts-and-cost.md) | How to know if a prompt really works |
 | [7. Enforce the rules](docs/07-enforce-the-rules.md) | Turning "never" rules into real limits |
+| [8. What is agentic AI?](docs/08-what-is-agentic-ai.md) | The six-layer architecture, with a business trip example |
 
 ## The prompts
 
@@ -42,7 +43,15 @@ flowchart LR
     BFF --> AGE["Age service<br/>prompts 01 and 02"]
     BFF --> PEOPLE["People CRUD service<br/>prompt 04"]
     PEOPLE --> DB[("Database<br/>prompt 05")]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    class UI person
+    class BFF,AGE,PEOPLE act
+    class DB data
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 **Suggested build order:** 01 → 02 → 05 → 04 → 03 → 06. Use 07, 08 and 09 on any
 service you have built. Finish with the

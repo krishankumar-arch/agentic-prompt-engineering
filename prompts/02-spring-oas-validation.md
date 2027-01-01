@@ -12,7 +12,15 @@ flowchart LR
     A["Review OAS"] --> B["Lint OAS"] --> C{"You approve?"}
     C -- Changes --> A
     C -- Yes --> D["Generate types"] --> E["Add validation"] --> F["Test against OAS"]
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    class A ai
+    class B,C,F check
+    class D,E act
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 **Prompt file:** [02-spring-oas-validation.pmt](02-spring-oas-validation.pmt)
 

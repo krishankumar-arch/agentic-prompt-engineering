@@ -11,7 +11,19 @@ flowchart LR
     B -- No --> D["Action fails"]
     D --> E["Prompt tells the agent:<br/>stop and ask"]
     E --> F["Person decides"]
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    class A,E ai
+    class B check
+    class C act
+    class D stop
+    class F person
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 Use both. Without the control, the rule is only a request. Without the rule, the agent may
 waste time trying to get past the control.
@@ -68,3 +80,5 @@ If you can add only three controls, choose these:
 1. No production credentials
 2. No push access, with a protected main branch
 3. Read-only access to anything already approved
+
+Next: [What is agentic AI?](08-what-is-agentic-ai.md)

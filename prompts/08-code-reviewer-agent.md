@@ -13,7 +13,15 @@ flowchart LR
     R -- "Changes required<br/>up to 2 rounds" --> B
     R -- Approve --> H{"Person decides"}
     H --> M["Merge"]
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    class B,R ai
+    class D,M act
+    class H check
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 ## Test the reviewer
 

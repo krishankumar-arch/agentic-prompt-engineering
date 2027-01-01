@@ -32,7 +32,17 @@ flowchart TD
     I --> K{"Does one agent struggle<br/>or need independent review?"}
     K -- Yes --> L["Add a second agent"]
     K -- No --> M["Stay with one agent"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    class A,J person
+    class B,D,F,H,K check
+    class C data
+    class E,G,I,L,M ai
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 Start with one agent. Add another for a specific reason, such as independent review,
 different permissions, or work that can truly run in parallel.

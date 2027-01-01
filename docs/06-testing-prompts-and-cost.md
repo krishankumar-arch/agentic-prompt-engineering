@@ -18,7 +18,15 @@ flowchart LR
     B --> D["Compare"]
     C --> D
     D --> E["Keep the better one"]
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    class A data
+    class B,C,E act
+    class D check
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 | Measure | Why |
 |---|---|

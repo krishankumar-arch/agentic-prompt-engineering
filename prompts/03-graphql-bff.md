@@ -9,10 +9,16 @@ services and should not own business rules or a database.
 
 ```mermaid
 sequenceDiagram
+    box rgba(59,130,246,0.18) What people see
     participant UI
+    end
+    box rgba(34,197,94,0.18) What you build
     participant BFF as GraphQL BFF
+    end
+    box rgba(107,114,128,0.18) Existing services
     participant P as People service
     participant A as Age service
+    end
     UI->>BFF: person(id) with age
     BFF->>P: GET /v1/people/{id}
     P-->>BFF: person
@@ -20,5 +26,7 @@ sequenceDiagram
     A--xBFF: timeout
     BFF-->>UI: person, age null, and an error for age
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 **Prompt file:** [03-graphql-bff.pmt](03-graphql-bff.pmt)

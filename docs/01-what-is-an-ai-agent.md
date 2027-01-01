@@ -18,7 +18,19 @@ flowchart LR
     D -- Yes --> F["Finish and report"]
     D -- "Blocked or not allowed" --> H["Ask a person"]
     M[("Memory")] <--> R
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    class G,H person
+    class R ai
+    class A,F act
+    class O,D check
+    class M data
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 A simple test is to ask three questions:
 
@@ -55,10 +67,11 @@ Three details are easy to miss:
 | Term | Meaning | Example |
 |---|---|---|
 | **AI agent** | One worker with a goal and tools | An agent that finds and books a flight |
-| **Agentic AI** | The wider approach: AI that plans and acts with some independence, often several agents | Flight, hotel and expense agents that plan a whole trip |
+| **Agentic AI** | The system design around the workers. One or more agents, plus coordination, shared memory, tools and governance, own a whole business outcome | A system that arranges a business trip, from request to paid expenses |
 
-People often use the two terms for the same thing. "Agentic" is best read as a scale:
-a system can be a little agentic or very agentic.
+An agent is one worker. Agentic AI is the whole organization. People often mix the two
+terms, and "agentic" is a scale, not a yes or no. For the architecture and a full example,
+see [What is agentic AI?](08-what-is-agentic-ai.md)
 
 ## The travel agent story
 
@@ -69,6 +82,12 @@ flowchart LR
     A["Human travel agent<br/>does the work for you"] --> B["Travel website<br/>you do the work"]
     B --> C["Chatbot<br/>answers your questions"]
     C --> D["AI travel agent<br/>does the work within your limits"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    class A person
+    class B data
+    class C,D ai
 ```
 
 | | Human travel agent | Travel website | Chatbot | AI travel agent |
@@ -105,6 +124,12 @@ flowchart TD
     R --> P{"Still within<br/>your permission?"}
     P -- No --> Q
     P -- Yes --> B["Book once and send the receipt"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    class G,Q person
+    class S,W,B act
+    class M,T,R,P check
 ```
 
 ### The same request as an agentic prompt
@@ -152,6 +177,12 @@ Yes. **Intent is what you want to do. A goal is the exact result that counts as 
 ```mermaid
 flowchart LR
     M["Message"] --> I["Intent<br/>book a flight"] --> G["Goal and limits<br/>what done means"] --> P["Plan<br/>chosen by the agent"] --> A["Actions and checks"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    class M,G person
+    class I,P ai
+    class A act
 ```
 
 One intent can lead to many goals. "I want to fly to London" has the same intent for a
@@ -192,10 +223,18 @@ These are not competitors. They work well together:
 
 ```mermaid
 sequenceDiagram
+    box rgba(107,114,128,0.18) Fixed system
     participant E as Event system
+    end
+    box rgba(139,92,246,0.18) AI
     participant A as AI agent
+    end
+    box rgba(59,130,246,0.18) Person
     participant T as Traveler
+    end
+    box rgba(107,114,128,0.18) Fixed system
     participant R as ERP
+    end
     E->>A: Flight cancelled
     A->>A: Find options and check limits
     A->>T: Suggest the best replacement

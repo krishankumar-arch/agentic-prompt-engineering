@@ -24,14 +24,30 @@ flowchart LR
         A4 --> A2
         A4 --> A5["Done"]
     end
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    class B1,B2 data
+    class B3,A3,A5 act
+    class C1,A1 person
+    class C2,A2 ai
+    class A4 check
+    style B fill:none,stroke:#8b949e
+    style C fill:none,stroke:#8b949e
+    style A fill:none,stroke:#8b949e
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 A chatbot becomes agentic when it can choose tools and take several steps toward a goal.
 A chat window alone does not make something an agent.
 
 ## What is an agentic ecosystem?
 
-It is everything around the agents that makes them useful and safe.
+It is everything around the agents that makes them useful and safe. For a layered
+architecture with a business example, see [What is agentic AI?](08-what-is-agentic-ai.md)
 
 ```mermaid
 flowchart TB
@@ -47,6 +63,16 @@ flowchart TB
     G["Guardrails<br/>permissions and limits"] -.-> T
     O["Observability<br/>logs, cost, test results"] -.-> R
     H --> D["Merge or release"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef data fill:#e5e7eb,stroke:#6b7280,color:#111827
+    class U person
+    class R,P,F,V ai
+    class H,G,O check
+    class T,D act
+    class K,S data
 ```
 
 | Part | Why it is needed |

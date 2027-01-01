@@ -16,7 +16,19 @@ flowchart TB
         G5 -- No --> G2
         G5 -- Yes --> G6["Reports with evidence"]
     end
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    class R1,R3,G1 person
+    class R2,G2 ai
+    class G3,G6 act
+    class G4,G5 check
+    style R fill:none,stroke:#8b949e
+    style G fill:none,stroke:#8b949e
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 | | Regular prompt | Agentic prompt |
 |---|---|---|

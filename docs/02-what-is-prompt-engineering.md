@@ -25,7 +25,15 @@ flowchart LR
     D --> E["Change one thing"]
     E --> B
     C -- Yes --> F["Save it with its results"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef act fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef check fill:#fef3c7,stroke:#d97706,color:#111827
+    class A,D,E person
+    class B,F act
+    class C check
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 ## Weak and strong
 

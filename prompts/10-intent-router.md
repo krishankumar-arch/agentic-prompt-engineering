@@ -16,7 +16,15 @@ flowchart LR
     R -- FIX_BUG --> P9["Prompt 09"]
     R -- UNCLEAR --> Q["Ask one question"]
     R -- OUT_OF_SCOPE --> X["Say so"]
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#111827
+    classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+    class U,Q person
+    class R,E,P5,B,P7,P8,P9 ai
+    class X stop
 ```
+
+**Colors:** 🟦 person or request · 🟪 AI · 🟩 action or result · 🟨 check or limit · ⬜ data or fixed system · 🟥 stop
 
 **Prompt file:** [10-intent-router.pmt](10-intent-router.pmt)
 
